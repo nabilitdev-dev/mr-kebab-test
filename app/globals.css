@@ -1,6 +1,8 @@
 /* ==========================================================================
    MR. KEBAP — Premium Streetfood, Unterschleißheim
-   Dark-Luxury-Theme · Mobile First · Keine Frameworks
+   Dark-Luxury-Theme · Mobile First
+   Schriften kommen selbst gehostet aus next/font (--font-display,
+   --font-accent, --font-mono auf <html>).
    ========================================================================== */
 
 /* ---------- Design-Tokens ---------- */
@@ -19,11 +21,6 @@
   --muted: #A79A88;
 
   --grad-gold: linear-gradient(120deg, var(--gold-2) 0%, var(--gold) 45%, var(--ember) 100%);
-
-  /* Typografie */
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-accent: "Fraunces", Georgia, serif;
-  --font-mono: "Spline Sans Mono", ui-monospace, monospace;
 
   /* Layout */
   --container: min(1160px, 92vw);
@@ -50,7 +47,7 @@ html {
 }
 
 body {
-  font-family: var(--font-display);
+  font-family: var(--font-display), system-ui, sans-serif;
   font-optical-sizing: auto;
   font-weight: 380;
   font-size: 1rem;
@@ -140,7 +137,7 @@ h3 {
 }
 
 .mono {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-weight: 400;
 }
 
@@ -152,7 +149,7 @@ h3 {
 }
 
 .eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.32em;
@@ -192,7 +189,7 @@ h3 {
   justify-content: center;
   gap: 0.55rem;
   padding: 0.95rem 1.7rem;
-  font-family: var(--font-display);
+  font-family: var(--font-display), system-ui, sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -511,7 +508,7 @@ body.menu-open {
 
 /* Das eine Akzentwort – warme Serifenkursive im Gold-Verlauf */
 .hero-title em {
-  font-family: var(--font-accent);
+  font-family: var(--font-accent), Georgia, serif;
   font-style: italic;
   font-weight: 500;
   font-optical-sizing: auto;
@@ -600,7 +597,7 @@ body.menu-open {
   align-items: center;
   gap: 0.5rem;
   padding: 0.45rem 0.95rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -802,7 +799,7 @@ body.menu-open {
   align-items: center;
   gap: 2.2rem;
   padding-right: 2.2rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.7rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
@@ -945,7 +942,7 @@ body.menu-open {
 }
 
 .menu-unit {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.72rem;
   color: var(--muted);
   margin-left: 0.2rem;
@@ -975,7 +972,7 @@ body.menu-open {
   vertical-align: 2px;
   margin-left: 0.45rem;
   padding: 0.14rem 0.55rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.6rem;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -1043,7 +1040,7 @@ body.menu-open {
   fill: rgba(233, 180, 76, 0.16);
 }
 
-/* Goldene Sterne werden per JS auf 92 % Breite aufgezogen (4,6 / 5) */
+/* Goldene Sterne werden auf 92 % Breite aufgezogen (4,6 / 5) */
 .stars-fill {
   position: absolute;
   inset: 0;
@@ -1063,7 +1060,7 @@ body.menu-open {
   font-weight: 500;
 }
 
-.score-count [data-count] {
+.score-count-number {
   font-variant-numeric: tabular-nums;
 }
 
@@ -1094,7 +1091,7 @@ body.menu-open {
 }
 
 .review-text {
-  font-family: var(--font-accent);
+  font-family: var(--font-accent), Georgia, serif;
   font-style: italic;
   font-weight: 450;
   font-size: 1.12rem;

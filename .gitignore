@@ -1,0 +1,11 @@
+# Abhängigkeiten
+/node_modules
+
+# Next.js Build-Ausgaben
+/.next/
+/out/
+
+# Sonstiges
+.DS_Store
+*.log
+.env*.local

@@ -1,42 +1,57 @@
 # Mr. Kebap – Website
 
-Statische Premium-Website für **Mr. Kebap**, Morsestraße 1, 85716 Unterschleißheim.
-Pure HTML5 / CSS3 / Vanilla JavaScript – kein Build-Schritt, keine Abhängigkeiten.
+Premium-Website für **Mr. Kebap**, Morsestraße 1, 85716 Unterschleißheim.
+Next.js (App Router, TypeScript) mit **statischem Export** – kein Server nötig,
+deploybar auf GitHub Pages, Netlify oder Vercel.
 
 ## Struktur
 
 ```
 /
-├── index.html          # Komplette Seite (SEO, Open Graph, JSON-LD)
-├── style.css           # Design-System, Layout, Animationen
-├── script.js           # Navigation, Scroll-Reveal, Parallax, Zähler
-├── assets/
-│   ├── favicon.svg     # Marken-Icon (Spieß)
-│   └── images/         # Platz für Food-Fotografie & OG-Bild
-└── README.md
+├── app/
+│   ├── layout.tsx        # Metadata, Fonts (next/font), JSON-LD, Nav + Footer
+│   ├── page.tsx          # Setzt die Sektionen zusammen
+│   ├── globals.css       # Design-System, Layout, Animationen
+│   └── icon.svg          # Favicon (Spieß-Marke)
+├── components/           # Hero, Speisekarte, Bewertungen, Standort, …
+├── data/                 # Stammdaten: site.ts, menu.ts, reviews.ts
+├── public/images/        # Platz für Food-Fotografie & OG-Bild
+├── .github/workflows/    # Deploy auf GitHub Pages
+└── next.config.mjs       # output: "export" + basePath für Pages
 ```
 
-## Lokal ansehen
+Inhalte (Preise, Öffnungszeiten, Adresse, Bewertungen) werden zentral in
+`data/` gepflegt – die Komponenten lesen nur daraus.
 
-Einfach `index.html` im Browser öffnen – oder mit einem Mini-Server:
+## Entwicklung
 
 ```bash
-npx serve .
+npm install
+npm run dev        # http://localhost:3020
+```
+
+## Build (statischer Export)
+
+```bash
+npm run build      # erzeugt ./out
 ```
 
 ## Deployment
 
-**Netlify:** Ordner auf [app.netlify.com/drop](https://app.netlify.com/drop) ziehen – fertig.
+**GitHub Pages (automatisch):** Bei jedem Push auf `main` baut der Workflow
+`.github/workflows/nextjs.yml` die Seite und deployt sie. Einmalig aktivieren:
+*Settings → Pages → Source: „GitHub Actions“*. Der Unterpfad
+(z. B. `/mr-kebab-test`) wird automatisch als `basePath` gesetzt.
 
-**Vercel:** `npx vercel` im Projektordner ausführen (Framework: „Other“).
+**Netlify:** Build-Command `npm run build`, Publish-Directory `out`.
 
-**GitHub Pages:** Repo erstellen, pushen, dann *Settings → Pages → Deploy from branch* (`main`, Ordner `/`).
+**Vercel:** Repo importieren – Framework „Next.js“ wird erkannt, fertig.
 
 ## Vor dem Livegang (TODOs im Code markiert)
 
-- Echte Telefonnummer eintragen (`tel:`-Links in `index.html`)
-- Echte Öffnungszeiten prüfen (Standort-Sektion + Footer)
-- Domain in `<link rel="canonical">`, Open-Graph-Tags und JSON-LD setzen
-- OG-Bild (1200×630 px) unter `assets/images/og-cover.jpg` ablegen
+- Echte Telefonnummer und E-Mail in `data/site.ts` eintragen
+- Echte Öffnungszeiten in `data/site.ts` prüfen
+- Domain in `data/site.ts` (`url`) setzen → Canonical/OG/JSON-LD
+- OG-Bild (1200×630 px) unter `public/images/og-cover.jpg` ablegen
 - Social-Media-Profile im Footer verlinken
 - Impressum & Datenschutz ergänzen (Pflicht in Deutschland)
